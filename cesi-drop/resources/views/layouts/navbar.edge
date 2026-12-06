@@ -1,4 +1,4 @@
-@eval(await auth.check())
+@eval(await auth?.check())
 
 <header class="sticky top-0 z-40 w-full bg-[#060606]/95 backdrop-blur-md border-b border-[#222222]"
         x-data="{ mobileOpen: false }">
@@ -22,7 +22,7 @@
             Publier
           </a>
 
-          @if(auth.isAuthenticated)
+          @if(auth?.isAuthenticated)
           <a href="{{ route('admin') }}" 
              class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white bg-[#161616] border border-[#333333] hover:border-white transition-colors inline-flex items-center gap-2 ml-2">
             <span>Admin</span>
@@ -99,7 +99,7 @@
       Publier
     </a>
 
-    @if(auth.isAuthenticated)
+    @if(auth?.isAuthenticated)
     <a href="{{ route('admin') }}" 
        @click="mobileOpen = false"
        class="block py-2 text-base font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
