@@ -143,7 +143,7 @@ export default function TermsPage() {
                                 <li><strong className="text-text-primary">Éditeur :</strong> Paul Thomas</li>
                                 <li><strong className="text-text-primary">Forme juridique :</strong> Entreprise Individuelle (EI)</li>
                                 <li><strong className="text-text-primary">Siège social :</strong> Strasbourg (67000), France</li>
-                                <li><strong className="text-text-primary">Immatriculation :</strong> 130 717 028 R.C.S. Strasbourg (SIREN : 130 717 028)</li>
+                                <li><strong className="text-text-primary">SIRET :</strong> 130 717 028 00018 (RNE)</li>
                                 <li><strong className="text-text-primary">TVA :</strong> TVA non applicable, art. 293 B du CGI (franchise en base de TVA)</li>
                                 <li><strong className="text-text-primary">Contact :</strong> <span className="font-mono text-text-primary">privacy@cesi-kompas.fr</span></li>
                             </ul>

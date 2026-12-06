@@ -56,7 +56,7 @@ export default function PrivacyPage() {
                             <ul className="list-disc list-inside space-y-1 pl-2">
                                 <li><strong className="text-text-primary">Éditeur :</strong> Paul Thomas (Entreprise Individuelle)</li>
                                 <li><strong className="text-text-primary">Adresse :</strong> Strasbourg (67000), France</li>
-                                <li><strong className="text-text-primary">Immatriculation :</strong> 130 717 028 R.C.S. Strasbourg (SIREN : 130 717 028)</li>
+                                <li><strong className="text-text-primary">SIRET :</strong> 130 717 028 00018 (RNE)</li>
                             </ul>
                             <p>
                                 Pour toute demande relative à vos données personnelles ou pour exercer vos droits, vous pouvez nous contacter directement par email à l&apos;adresse : <span className="font-mono text-text-primary">privacy@cesi-kompas.fr</span> ou via les paramètres de votre compte étudiant.
