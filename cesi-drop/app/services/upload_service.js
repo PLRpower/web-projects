@@ -20,7 +20,7 @@ class UploadService {
       }
     }
     const targetDir = path.resolve(baseDir, ...subpaths);
-    if (!fs.existsSync(targetDir) && subpaths.length > 0) {
+    if (!fs.existsSync(targetDir)) {
       try {
         fs.mkdirSync(targetDir, { recursive: true });
       } catch (e) {}

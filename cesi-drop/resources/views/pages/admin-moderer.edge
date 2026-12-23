@@ -3,7 +3,7 @@
         x-data="{
           selected: [],
           allIds: {{ JSON.stringify(medias.map(m => m.id)) }},
-          allMedias: {{ JSON.stringify(medias.map(m => ({ id: m.id, extname: m.extname }))) }},
+          allMedias: {{ JSON.stringify(medias.map(m => ({ id: m.id, extname: m.extname, photographer: m.photographer || null }))) }},
           toggle(id) {
             const idx = this.selected.indexOf(id);
             if (idx > -1) {
@@ -62,7 +62,7 @@
         {{ csrfField() }}
 
         <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-          @each(media in medias)
+          @each((media, index) in medias)
           <div class="break-inside-avoid relative overflow-hidden border transition-all duration-200 cursor-pointer bg-[#0f0f0f]"
                :class="selected.includes({{ media.id }}) ? 'border-white ring-2 ring-white/50' : 'border-[#222222] hover:border-[#444444]'"
                @click="toggle({{ media.id }})">
@@ -90,7 +90,7 @@
 
             <!-- Inspect in Lightbox -->
             <button type="button"
-                    @click.stop="$dispatch('open-lightbox', { id: {{ media.id }}, ext: '{{ media.extname }}', index: {{ $loop.index }}, items: allMedias })"
+                    @click.stop="$dispatch('open-lightbox', { id: {{ media.id }}, ext: '{{ media.extname }}', index: {{ index }}, items: allMedias })"
                     class="absolute bottom-3 right-3 p-2 bg-black/80 hover:bg-black border border-[#333333] text-white opacity-0 hover:opacity-100 transition-opacity cursor-pointer"
                     title="Agrandir en haute définition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

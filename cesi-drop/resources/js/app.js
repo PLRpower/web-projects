@@ -322,10 +322,7 @@ Alpine.data('galleryLightbox', () => ({
   zoomOrigin: 'center',
   currentId: null,
   currentIndex: -1,
-  currentLikes: 0,
   currentPhotographer: '',
-  likedIds: [],
-  liking: false,
   items: [],
   totalItems: 0,
   touchStartX: 0,
@@ -380,61 +377,11 @@ Alpine.data('galleryLightbox', () => ({
   },
 
   init() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('cesi_drop_liked_medias') || '[]')
-      if (Array.isArray(saved)) {
-        this.likedIds = saved.map(Number).filter((n) => Number.isInteger(n) && n > 0)
-      }
-    } catch (e) {}
-
     window.addEventListener('photos-loaded', () => {
       if (this.isOpen && this.items && this.currentId) {
         this.currentIndex = this.items.findIndex((i) => String(i.id) === String(this.currentId))
       }
     })
-  },
-
-  isCurrentLiked() {
-    return this.currentId ? this.likedIds.includes(Number(this.currentId)) : false
-  },
-
-  async toggleLike(csrfToken) {
-    if (!this.currentId || this.liking) return
-    this.liking = true
-    const id = Number(this.currentId)
-
-    try {
-      const res = await fetch(`/media/${id}/like`, {
-        method: 'POST',
-        headers: {
-          'X-CSRF-TOKEN': csrfToken,
-          'Accept': 'application/json',
-        },
-      })
-
-      if (res.ok) {
-        const data = await res.json()
-        this.currentLikes = Number(data.likes || 0)
-        if (this.currentIndex >= 0 && this.items[this.currentIndex]) {
-          this.items[this.currentIndex].likes = this.currentLikes
-        }
-
-        const set = new Set(this.likedIds)
-        if (data.liked) {
-          set.add(id)
-        } else {
-          set.delete(id)
-        }
-        this.likedIds = Array.from(set)
-        try {
-          localStorage.setItem('cesi_drop_liked_medias', JSON.stringify(this.likedIds.slice(-500)))
-        } catch (e) {}
-      }
-    } catch (e) {
-      console.error('Erreur coup de cœur:', e)
-    } finally {
-      this.liking = false
-    }
   },
 
   open(payload) {
@@ -494,10 +441,8 @@ Alpine.data('galleryLightbox', () => ({
     if (this.currentIndex >= 0 && this.currentIndex < this.items.length) {
       const current = this.items[this.currentIndex]
       this.currentId = current.id
-      this.currentLikes = Number(current.likes || 0)
       this.currentPhotographer = current.photographer || ''
     } else {
-      this.currentLikes = 0
       this.currentPhotographer = ''
     }
 

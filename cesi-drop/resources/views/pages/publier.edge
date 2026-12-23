@@ -52,6 +52,7 @@
                  this.errorMsg = 'Erreur réseau lors du téléversement.';
                } finally {
                  this.uploading = false;
+                 if (this.$refs.fileInput) this.$refs.fileInput.value = '';
                }
              }
            }">
